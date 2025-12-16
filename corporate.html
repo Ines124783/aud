@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корпоративни събития - BestEVENT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+   <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .top-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px 0;
+            border-bottom: 2px solid #ff6b35;
+        }
+        
+        .navbar {
+            background: rgba(0, 0, 0, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b35 !important;
+        }
+        
+        .nav-link {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #ff6b35 !important;
+        }
+        
+        .dropdown-menu {
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid #ff6b35;
+        }
+        
+        .dropdown-item {
+            color: #fff;
+        }
+        
+        .dropdown-item:hover {
+            background: #ff6b35;
+            color: #000;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+                        url('https://images.unsplash.com/photo-1511578314322-379afb476865?w=1600') center/cover;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ff6b35;
+            text-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+            text-transform: uppercase;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ff6b35;
+            text-transform: uppercase;
+        }
+        
+        .event-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #ff6b35;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+        }
+        
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+        
+        .stats-box {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid #ff6b35;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stats-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff6b35;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ff6b35;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #ff6b35;
+            border-radius: 15px;
+            padding: 30px;
+            height: 100%;
+        }
+        
+        .btn-custom {
+            background: #ff6b35;
+            border: none;
+            color: #fff;
+            padding: 12px 35px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-custom:hover {
+            background: #fff;
+            color: #ff6b35;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-custom:hover {
+            background: #ff6b35;
+            color: #fff;
+        }
+        
+        footer {
+            background: #000;
+            padding: 40px 0 20px;
+            border-top: 2px solid #ff6b35;
+            margin-top: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .stats-number {
+                font-size: 2rem;
+            }
+        }
+    </style></head>
+<body style="background: #f5f5f5;">
+    <div class="top-bar">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-center align-items-center text-white">
+                <a class="text-white text-decoration-none mx-2" href="tel:+359666666">
+                    <i class="bi bi-telephone-fill"></i> +359 666666
+                </a>
+                <a class="text-white text-decoration-none mx-2" href="index.html">
+                    <i class="bi bi-house-fill"></i> Начало
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero text-center">
+        <div class="container">
+            <i class="bi bi-building display-1 mb-3"></i>
+            <h1 class="display-3 fw-bold mb-3">Корпоративни събития</h1>
+            <p class="fs-4">Професионална организация за вашия бизнес</p>
+        </div>
+    </div>
+
+    <div class="container py-5 text-dark">
+        <h2 class="text-center mb-5 fw-bold">Видове корпоративни събития</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card">
+                    <div class="icon-box">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h4 class="mb-3">Тийм билдинг</h4>
+                    <p class="text-secondary">
+                        Интерактивни дейности и игри за укрепване на екипния дух 
+                        и подобряване на комуникацията между служителите.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card">
+                    <div class="icon-box">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <h4 class="mb-3">Конференции</h4>
+                    <p class="text-secondary">
+                        Организация на бизнес конференции, семинари и презентации 
+                        с професионално оборудване и обслужване.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card">
+                    <div class="icon-box">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+                    <h4 class="mb-3">Награждавания</h4>
+                    <p class="text-secondary">
+                        Церемонии по награждаване на служители, партньори и клиенти 
+                        в елегантна обстановка.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card">
+                    <div class="icon-box">
+                        <i class="bi bi-champagne"></i>
+                    </div>
+                    <h4 class="mb-3">Коледни партита</h4>
+                    <p class="text-secondary">
+                        Празнични корпоративни партита с програма, декорация 
+                        и празнична атмосфера за цялата компания.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card">
+                    <div class="icon-box">
+                        <i class="bi bi-megaphone"></i>
+                    </div>
+                    <h4 class="mb-3">Лансиране на продукти</h4>
+                    <p class="text-secondary">
+                        Ефектно представяне на нови продукти и услуги пред медии, 
+                        клиенти и партньори.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="event-type-card">
+                    <div class="icon-box">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h4 class="mb-3">Бизнес срещи</h4>
+                    <p class="text-secondary">
+                        Организация на делови срещи, преговори и networking събития 
+                        в професионална среда.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid py-5 bg-white text-dark">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Защо да изберете нас?</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="feature-card">
+                        <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Професионален подход</h5>
+                        <p class="text-secondary mb-0">Опитен екип с дългогодишен опит в организацията на корпоративни събития</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Пълна координация</h5>
+                        <p class="text-secondary mb-0">Грижим се за всеки детайл - от планирането до изпълнението</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Гъвкавост</h5>
+                        <p class="text-secondary mb-0">Адаптираме услугите си според нуждите и бюджета на вашата компания</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="feature-card">
+                        <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Модерно оборудване</h5>
+                        <p class="text-secondary mb-0">Професионална AV техника, озвучаване и осветление</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Проверени партньори</h5>
+                        <p class="text-secondary mb-0">Работим с най-добрите доставчици на кетъринг, техника и услуги</p>
+                    </div>
+                    <div class="feature-card">
+                        <h5><i class="bi bi-check-circle-fill text-success me-2"></i> Съпровод на място</h5>
+                        <p class="text-secondary mb-0">Нашият екип е на място през цялото време на събитието</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-5" style="background: var(--primary-gradient);">
+        <div class="container text-white">
+            <h2 class="text-center mb-5 fw-bold text-dark">Какво включват услугите ни?</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4 text-dark">
+                    <div class="text-center">
+                        <i class="bi bi-lightbulb display-4 mb-3"></i>
+                        <h5>Концепция и планиране</h5>
+                        <p>Разработка на уникална концепция според вашите цели</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 text-dark">
+                    <div class="text-center">
+                        <i class="bi bi-geo-alt display-4 mb-3"></i>
+                        <h5>Избор на локация</h5>
+                        <p>Намиране на идеалното място за вашето събитие</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 text-dark">
+                    <div class="text-center">
+                        <i class="bi bi-mic display-4 mb-3"></i>
+                        <h5>Oборудване</h5>
+                        <p>Професионална техника и технически екип</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 text-dark">
+                    <div class="text-center">
+                        <i class="bi bi-cup-hot display-4 mb-3"></i>
+                        <h5>Кетъринг</h5>
+                        <p>Качествено меню според вашите предпочитания</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-5 fw-bold text-dark">Какво казват нашите клиенти</h2>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                    <p class="text-secondary">
+                        "Организираха перфектен тийм билдинг за нашата компания. 
+                        Всички служители останаха изключително доволни!"
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                    <p class="text-secondary">
+                        "Професионализъм на най-високо ниво. Коледното ни парти 
+                        беше незабравимо благодарение на техния екип."
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                    </div>
+                    <p class="text-secondary">
+                        "Отлично съотношение цена-качество. Препоръчваме ги 
+                        на всички наши партньори."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5 text-center text-dark">
+        <h2 class="mb-4">Планирайте вашето корпоративно събитие с нас</h2>
+        <p class="fs-5 text-secondary mb-4">Свържете се с нас за оферта</p>
+        <a href="tel:+35929876543" class="btn btn-outline-dark btn-lg px-5 me-2 mb-2">
+            <i class="bi bi-telephone-fill"></i> Обадете се
+        </a>
+        <a href="index.html#contact" class="btn btn-outline-dark btn-lg px-5 mb-2">
+            <i class="bi bi-envelope-fill"></i> Изпратете запитване
+        </a>
+    </div>
+
+      <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-3">
+                        <i class="bi bi-calendar-event"></i> BestEVENT
+                    </h4>
+                    <p class="text-secondary">
+                        Професионална организация на събития във Варна. 
+                        Вашият партньор за незабравими моменти.
+                    </p>
+                    <div class="mt-3">
+                        <a href="https://www.facebook.com" target="_blank" class="text-white me-3 fs-4">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" class="text-white me-3 fs-4">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com" target="_blank" class="text-white fs-4">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Услуги</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="weddings.html">Сватби</a></li>
+                        <li class="mb-2"><a href="birthdays.html">Рожденни дни</a></li>
+                        <li class="mb-2"><a href="christenings.html">Кръщенета</a></li>
+                        <li class="mb-2"><a href="corporate.html">Корпоративни</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Информация</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#about">За нас</a></li>
+                        <li class="mb-2"><a href="#contact">Контакти</a></li>
+                        <li class="mb-2"><a href="login.html">Вход</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-3">Контакти</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt-fill"></i> Варна 9002<br>
+                            бул. "Княз Борис I" № 77
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone-fill"></i> +359 666666
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope-fill"></i> info@bestevent.bg
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center text-secondary">
+                <p class="mb-0">&copy; 2025 BestEVENT. Всички права запазени.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
